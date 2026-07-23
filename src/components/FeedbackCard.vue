@@ -1,11 +1,11 @@
 <template>
   <div
-    class="flex flex-col px-8 py-6 rounded cursor-pointer bg-brand-gray"
+    class="flex flex-col px-8 py-6 rounded cursor-pointer bg-app-soft"
     @click="handleToggle"
   >
     <div class="flex items-center justify-between w-full mb-8">
       <badge :type="props.feedback.type" />
-      <span class="font-regular text-brand-graydark">
+      <span class="font-regular text-app-muted">
         {{ getDiffTimeBetweenCurrentDate(props.feedback.createdAt) }}
       </span>
     </div>
@@ -49,15 +49,28 @@
     </div>
   </div>
 </template>
-<script setup>
+<script setup lang="ts">
 import Badge from "./Badge.vue";
-import { getDiffTimeBetweenCurrentDate } from "@/utils/date";
-import { reactive } from "vue";
+import { getDiffTimeBetweenCurrentDate } from "../utils/date";
+import { reactive, toRef } from "vue";
 import Icon from "./Icon.vue";
-import { wait } from "@/utils/timeout";
+import { wait } from "../utils/timeout";
 
-const props = defineProps(["feedback", "isOpened"]);
+defineOptions({
+  name: "FeedbackCard",
+});
 
+const props = withDefaults(
+  defineProps<{
+    feedback: Record<string, any>;
+    isOpened?: boolean;
+  }>(),
+  {
+    isOpened: false,
+  },
+);
+
+const feedback = toRef(props, "feedback");
 const state = reactive({
   isOpen: props.isOpened,
   isClosing: !props.isOpened,

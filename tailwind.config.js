@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 const palette = require("./pallete.js");
-module.exports = {
+import PrimeUI from "tailwindcss-primeui";
+export default {
   content: [
     "./src/**/*.{html, js, vue}",
     "./src/**/*",
@@ -1088,5 +1089,5 @@ module.exports = {
       50: "50",
     },
   },
-  plugins: [],
+  plugins: [PrimeUI],
 };

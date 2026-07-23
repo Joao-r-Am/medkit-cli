@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "noImplicitAny": false
+  },
+  "files": [],
+  "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.d.ts", "src/**"],
+  "exclude": ["src/**/*.spec.ts", "src/**/*.spec.js"],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
+}

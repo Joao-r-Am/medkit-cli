@@ -14,9 +14,9 @@ export default {
   collectCoverage: true,
   collectCoverageFrom: [
     "src/**/*.{js,vue}",
-    "!src/main.js", // ajusta conforme necessário
+    "!src/main.ts", // ajusta conforme necessário
     "!src/App.vue", // ajusta conforme necessário
-    "!src/router/index.js", // ajusta conforme necessário
+    "!src/router/index.ts", // ajusta conforme necessário
     "!src/**", // ajusta conforme necessário
   ],
   coverageReporters: ["html", "text-summary"],

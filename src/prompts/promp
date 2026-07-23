@@ -1,0 +1,7 @@
+vamos repaginar o meu sistema para clinicas, siga a paleta de cores das telas
+no 5 e 6 print temos a tela inicial, nela faça um apresentação do sistema, seja simples e direto, destacando a melhoria de gestão e atendimentos;
+no primeiro print temos a tela inicial, nela quero que faça um dashboard que contenha informações relacionados a atendimentos, pacientes, medicos, agendamentos, exames...;
+e no segundo, temos uma tela de cadastro de usuário, com uma tabela mostrando alguns dados;
+3 e 4 prints são das modais de cadastro e deletar respectivamente, quero que sejam modais responsivas com espaço bons de input e leitura
+
+estou usado vuejs com primefaces e os estilos com tailwind, use recursos desses frameworks e bibliotecas para gerar o design

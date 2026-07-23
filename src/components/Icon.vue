@@ -1,14 +1,27 @@
 <template>
-  <component :is="name" v-bind="$props" />
+  <component :is="currentIcon" v-bind="props" />
 </template>
-<script>
+<script setup lang="ts">
+import { computed, type Component } from "vue";
 import Loading from "./Loading.vue";
 import Copy from "./Copy.vue";
 import ChevronDown from "./ChevronDown.vue";
-export default {
-  components: { Loading, Copy, ChevronDown },
-  props: {
-    name: { type: String, required: true },
-  },
+
+defineOptions({
+  name: "Icon",
+});
+
+const props = defineProps<{
+  name: string;
+  size?: string | number;
+  color?: string;
+}>();
+
+const icons: Record<string, Component> = {
+  copy: Copy,
+  "chevron-down": ChevronDown,
+  loading: Loading,
 };
+
+const currentIcon = computed(() => icons[props.name] ?? Loading);
 </script>

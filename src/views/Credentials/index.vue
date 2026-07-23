@@ -1,8 +1,5 @@
 <template>
-  <div class="flex justify-center w-full h-28 bg-brand-main">
-    <header-logged />
-  </div>
-  <div class="flex flex-col justify-center items-center h-64 bg-brand-gray">
+  <div class="flex flex-col justify-center items-center h-64 bg-app-soft">
     <h1 class="text-4xl font-black text-center text-gray-800 mb-2">
       Credenciais
     </h1>
@@ -13,7 +10,7 @@
 
   <div class="flex justify-center w-full h-full">
     <div class="flex flex-col w-4/5 max-w-6xl py-10">
-      <h1 class="text-3xl font-black text-brand-darkgray">
+      <h1 class="text-3xl font-black text-app-muted">
         Instalação e configuração
       </h1>
 
@@ -30,7 +27,7 @@
 
       <div
         v-else
-        class="flex py-3 pl-5 mt-2 rounded justify-between bg-brand-gray w-1/2"
+        class="flex py-3 pl-5 mt-2 rounded justify-between bg-app-soft w-1/2"
       >
         <span v-if="state.hasErrors">Erro ai carregar a api key</span>
 
@@ -58,7 +55,7 @@
         Coloque o script abaixo no seu site para começar a receber feedbacks
       </p>
 
-      <content-loader
+      <ContentLoader
         v-if="store.Global.isLoading || state.isLoading"
         class="rounded"
         width="600px"
@@ -67,7 +64,7 @@
 
       <div
         v-else
-        class="py-3 pl-5 pr-20 mt-2 rounded bg-brand-gray w-1/2 overflow-x-scroll"
+        class="py-3 pl-5 pr-20 mt-2 rounded bg-app-soft w-1/2 overflow-x-scroll"
       >
         <span v-if="state.hasErrors">Erro ai carregar o script</span>
         <pre v-else>
@@ -79,19 +76,27 @@
     </div>
   </div>
 </template>
-<script setup>
-import HeaderLogged from "../../components/HeaderLogged.vue";
-import useStore from "@/hooks/useStore";
-import Icon from "@/components/Icon.vue";
-import ContentLoader from "@/components/ContentLoader.vue";
+<script setup lang="ts">
+import ContentLoader from "../../components/ContentLoader.vue";
+import Icon from "../../components/Icon.vue";
+import useStore from "../../hooks/useStore";
+import services from "../../services";
+import { setApiKey } from "../../store/user";
 import { reactive, watch } from "vue";
-import services from "@/services";
-import { setApiKey } from "@/store/user";
 import { useToast } from "vue-toastification";
+
+defineOptions({
+  name: "Credentials",
+});
 
 const store = useStore();
 const toast = useToast();
 const state = reactive({ isLoading: false, hasErrors: false });
+
+async function handleError(err: unknown) {
+  state.isLoading = false;
+  state.hasErrors = !!err;
+}
 
 watch(
   () => store.User.currentUser,
@@ -99,13 +104,8 @@ watch(
     if (!store.Global.isLoading && !store.User.currentUser.apiKey) {
       handleError(true);
     }
-  }
+  },
 );
-
-async function handleError(err) {
-  state.isLoading = false;
-  state.hasErrors = !!err;
-}
 
 async function handleGenerateApiKey() {
   try {
@@ -123,7 +123,7 @@ async function handleGenerateApiKey() {
 async function handleCopy() {
   toast.clear();
   try {
-    await navigator.clipboard.writeText(store.User.currentUser.apiKey);
+    await navigator.clipboard.writeText(store.User.currentUser.apiKey ?? "");
     toast.success("Copiado!");
   } catch (err) {
     handleError(err);

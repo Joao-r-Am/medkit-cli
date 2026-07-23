@@ -10,39 +10,34 @@
     <slot />
   </div>
 </template>
-<script>
+<script setup lang="ts">
 import { computed } from "vue";
-export default {
-  props: {
-    maxWidth: {
-      default: 100,
-      type: Number,
-    },
-    minWidth: {
-      default: 80,
-      type: Number,
-    },
-    animationDuration: {
-      type: String,
-      default: "1.6s",
-    },
-    height: {
-      default: "1rem",
-      type: String,
-    },
-    width: {
-      default: "1rem",
-      type: String,
-    },
+
+defineOptions({
+  name: "ContentLoader",
+});
+
+const props = withDefaults(
+  defineProps<{
+    maxWidth?: number;
+    minWidth?: number;
+    animationDuration?: string;
+    height?: string;
+    width?: string;
+  }>(),
+  {
+    maxWidth: 100,
+    minWidth: 80,
+    animationDuration: "1.6s",
+    height: "1rem", 
+    width: "1rem",
   },
-  setup(props) {
-    const computedWidth = computed(() => {
-      const val = Math.random() * (props.width - props.minWidth);
-      return props.width ?? `${Math.floor(val + props.minWidth)}%`;
-    });
-    return { computedWidth };
-  },
-};
+);
+
+const computedWidth = computed(() => {
+  const val = Math.random() * (Number(props.width) - props.minWidth);
+  return props.width ?? `${Math.floor(val + props.minWidth)}%`;
+});
 </script>
 <style lang="postcss" scoped>
 @keyframes shimmer {

@@ -12,12 +12,20 @@
     />
   </svg>
 </template>
-<script>
-export default {
-  props: {
-    size: { type: [String, Number], default: 22 },
-    color: { type: String, default: "white" },
+<script setup lang="ts">
+defineOptions({
+  name: "Loading",
+});
+
+withDefaults(
+  defineProps<{
+    size?: string | number;
+    color?: string;
+  }>(),
+  {
+    size: 22,
+    color: "white",
   },
-};
+);
 </script>
 <style></style>

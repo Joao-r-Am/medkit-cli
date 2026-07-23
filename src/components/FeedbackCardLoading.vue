@@ -26,7 +26,10 @@
     />
   </content-loader>
 </template>
-<script setup>
+<script setup lang="ts">
 import ContentLoader from "./ContentLoader.vue";
+defineOptions({
+  name: "FeedbackCardLoading",
+});
 </script>
 <style></style>
