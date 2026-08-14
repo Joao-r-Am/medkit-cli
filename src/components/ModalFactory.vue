@@ -11,10 +11,6 @@
         >
           <div class="flex flex-col bg-white" :class="state.paddingVal">
             <component :is="state.component" />
-            <ModalLogin v-if="state.component === 'ModalLogin'" />
-            <ModalCreateAccount
-              v-if="state.component === 'ModalCreateAccount'"
-            />
             <ModalUserEdit
               v-if="state.component === 'ModalUserEdit'"
               v-bind="state.props"
@@ -35,10 +31,6 @@
   } from "vue";
   import useModal from "../hooks/useModal";
 
-  const ModalLogin = defineAsyncComponent(() => import("./ModalLogin.vue"));
-  const ModalCreateAccount = defineAsyncComponent(
-    () => import("./ModalCreateAccount.vue"),
-  );
   const ModalUserEdit = defineAsyncComponent(
     () => import("./ModalUserEdit.vue"),
   );

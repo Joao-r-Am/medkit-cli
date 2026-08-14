@@ -9,6 +9,7 @@ type ModalListener = (payload?: ModalPayload) => void;
 
 export default function useModal() {
   function open(payload: Record<string, unknown> = {}) {
+    console.log(payload);
     emitter.emit(EVENT_NAME, { status: true, ...payload });
   }
 

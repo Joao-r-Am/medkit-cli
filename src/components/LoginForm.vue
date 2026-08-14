@@ -1,20 +1,15 @@
 <template>
-  <div class="flex justify-between" id="modal-login">
-    <h1 class="text-xl font-black text-gray-800">Entre na sua conta</h1>
+  <div id="login-form">
+    <h1 class="text-xl font-black text-gray-800">Bem-vindo(a) de volta</h1>
+    <p class="mt-1 text-sm text-app-muted">Acesse o painel da sua clínica.</p>
 
-    <button class="text-xl text-gray-600" @click="() => modal.close()">
-      &times;
-    </button>
-  </div>
-
-  <div class="mt-4">
-    <form @submit.prevent="handleSubmit">
-      <label for="" class="block">
+    <form class="mt-6" @submit.prevent="handleSubmit">
+      <label class="block">
         <span class="text-sm font-medium text-gray-800">E-mail</span>
         <input
           id="email-field"
           type="email"
-          class="block w-full px-3 py-2 mt-0.5 text-sm bg-gray-100 border-2 border-transparent rounded"
+          class="block w-full px-3 py-2 mt-0.5 text-sm bg-gray-100 border-2 border-transparent rounded-lg"
           :class="{ 'border-app-brown': !!state.email.errorMessage }"
           placeholder="joao.silva@gmail.com"
           v-model="state.email.value"
@@ -28,12 +23,12 @@
         </span>
       </label>
 
-      <label for="" class="block pt-3">
+      <label class="block pt-3">
         <span class="text-sm font-medium text-gray-800">Senha</span>
         <input
           id="password-field"
           type="password"
-          class="block w-full px-3 py-2 mt-0.5 text-sm bg-gray-100 border-2 border-transparent rounded"
+          class="block w-full px-3 py-2 mt-0.5 text-sm bg-gray-100 border-2 border-transparent rounded-lg"
           :class="{ 'border-app-brown': !!state.password.errorMessage }"
           placeholder="*********"
           v-model="state.password.value"
@@ -50,8 +45,8 @@
         id="submit-button"
         :disabled="state.isLoading"
         type="submit"
-        :class="{ 'opacity-50': state.isLoading }"
-        class="px-6 py-2 mt-4 text-sm font-bold text-white rounded-full bg-app-green focus:outline-none transition-all duration-150"
+        :class="{ 'opacity-60': state.isLoading }"
+        class="w-full mt-6 px-6 py-3 font-bold text-white rounded-lg bg-app-green focus:outline-none transition-all duration-150 hover:bg-app-dark"
       >
         <icon v-if="state.isLoading" name="loading" class="animate-spin" />
         <span v-else>Entrar</span>
@@ -60,23 +55,21 @@
   </div>
 </template>
 <script setup lang="ts">
-  import useModal from "../hooks/useModal";
-  import { useField } from "vee-validate";
   import { reactive } from "vue";
+  import { useField } from "vee-validate";
+  import { useToast } from "primevue/usetoast";
   import {
     validateEmptyAndLength3,
     validateEmptyAndEmail,
   } from "../utils/validators";
   import services from "../services";
-  import { useToast } from "primevue/usetoast";
   import Icon from "./Icon.vue";
   import router from "../router";
 
   defineOptions({
-    name: "ModalLogin",
+    name: "LoginForm",
   });
 
-  const modal = useModal();
   const toast = useToast();
 
   const { value: emailValue, errorMessage: emailErrorMessage } =
@@ -98,6 +91,7 @@
     },
   });
 
+  /** Envia as credenciais, guarda o token e redireciona ao painel. */
   async function handleSubmit() {
     try {
       toast.removeAllGroups();
@@ -110,7 +104,6 @@
       if (!error) {
         const token = data.data?.token;
         if (!token) {
-          console.error("Token not found in response");
           state.isLoading = false;
           toast.add({
             severity: "error",
@@ -131,7 +124,6 @@
           detail: "Bem-vindo(a)!.",
           life: 3000,
         });
-        modal.close();
         return;
       }
     } catch (err: any) {

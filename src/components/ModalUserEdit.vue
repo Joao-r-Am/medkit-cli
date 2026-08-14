@@ -130,7 +130,7 @@
 
   const modal = useModal();
   const toast = toasty;
-  const props = defineProps<{ title: string; patientId?: string }>();
+  const props = defineProps<{ title: string; patient_id?: string }>();
 
   const { value: nameValue, errorMessage: nameError } = useField<string>(
     "name",
@@ -162,12 +162,12 @@
   });
 
   onMounted(async () => {
-    if (!props.patientId) return;
+    if (!props.patient_id) return;
 
     state.isLoadingData = true;
 
     try {
-      const { data, error } = await services.patients.getById(props.patientId);
+      const { data, error } = await services.patients.getById(props.patient_id);
 
       if (error) {
         toast.errorToasty(
@@ -221,14 +221,14 @@
         payload.birth_date = (state.birth_date.value as Date).toISOString();
       }
 
-      const { error } = props.patientId
-        ? await services.patients.update(props.patientId, payload)
+      const { error } = props.patient_id
+        ? await services.patients.update(props.patient_id, payload)
         : await services.patients.create(payload);
 
       if (!error) {
         toast.successToasty({
           title: `${
-            props.patientId
+            props.patient_id
               ? "Paciente atualizado com sucesso!"
               : "Paciente cadastrado com sucesso!"
           }`,

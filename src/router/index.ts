@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 const Auth = () => import("../views/Auth/index.vue");
+const Login = () => import("../views/Login/index.vue");
 const Home = () => import("../views/Home/index.vue");
 const Credentials = () => import("../views/Credentials/index.vue");
 const Patients = () => import("../views/Patients/index.vue");
@@ -10,6 +11,11 @@ export const routes = [
     path: "/auth",
     name: "Auth",
     component: Auth,
+  },
+  {
+    path: "/login",
+    name: "Login",
+    component: Login,
   },
   {
     path: "/",

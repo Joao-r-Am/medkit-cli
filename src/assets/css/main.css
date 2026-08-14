@@ -13,8 +13,14 @@
 
 .p-select {
   background: #f3f4f6 !important;
-  padding: 0.8rem 0.8rem !important;
-  border: 5px !important;
+  padding: 0.5rem 0.75rem !important;
+  border: 2px solid transparent !important;
+  font-size: 0.875rem !important;
+}
+
+.p-select-label {
+  font-size: inherit !important;
+  line-height: inherit !important;
 }
 
 .p-select-label {
@@ -86,11 +92,14 @@ body {
   margin: 0;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+/* Em layer base para não sobrescrever as utilities do Tailwind (ex.: text-sm). */
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
 }
 
 h1,

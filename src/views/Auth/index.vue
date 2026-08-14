@@ -1,31 +1,26 @@
 <template>
-  <custom-header @create-account="handleAccountCreate" @login="handleLogin" />
-  <contact />
-  <div class="flex justify-center py-10 bg-app-soft">
-    <p class="font-medium text-center text-gray-800">Feedbacker ©️2024</p>
+  <div class="min-h-screen bg-app-soft">
+    <custom-header />
+    <hero-login />
+    <features />
+    <contact />
+    <auth-footer />
   </div>
 </template>
 
 <script setup lang="ts">
-  import useModal from "../../hooks/useModal";
   import { onMounted } from "vue";
-  import { useRouter } from "vue-router";
   import CustomHeader from "./CustomHeader.vue";
+  import HeroLogin from "./HeroLogin.vue";
+  import Features from "./Features.vue";
+  import Contact from "./Contact.vue";
+  import AuthFooter from "./AuthFooter.vue";
   import router from "../../router";
   import { cleanCurrentUser } from "../../store/user";
 
   defineOptions({ name: "Auth" });
 
-  const modal = useModal();
-
-  function handleLogin() {
-    modal.open({ component: "ModalLogin" });
-  }
-
-  function handleAccountCreate() {
-    modal.open({ component: "ModalCreateAccount" });
-  }
-
+  /** Verifica se o token do usuário já expirou. */
   function isTokenExpired(token: string): boolean {
     try {
       const payload = JSON.parse(atob(token.split(".")[1]));
@@ -35,6 +30,7 @@
     }
   }
 
+  // Usuário já autenticado não deve ver a página de apresentação.
   onMounted(() => {
     const token = window.localStorage.getItem("token");
     if (token) {

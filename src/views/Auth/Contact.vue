@@ -1,25 +1,35 @@
 <template>
-  <div class="flex justify-center w-full">
-    <div class="flex flex-col items-center w-4/5 max-w-6xl my-16">
-      <h1 class="text-4xl font-black text-center text-gray-800">
-        Alguma dúvida?
-      </h1>
-      <p class="text-lg text-center text-gray-800 font-regular">
-        Quer saber melhor como funciona e quais são os preços?
+  <section class="flex justify-center w-full px-6 lg:px-16 pb-16">
+    <div
+      class="w-full max-w-6xl px-8 py-16 text-center rounded-xl bg-app-dark"
+    >
+      <h2 class="text-3xl font-black text-white text-[clamp(1.5rem,2.5vw,2.25rem)]">
+        Pronto para organizar sua clínica?
+      </h2>
+      <p class="mt-3 text-app-soft opacity-90">
+        Comece hoje mesmo e tenha pacientes, agenda e faturamento em um só
+        lugar.
       </p>
-      <div class="mt-10">
-        <a
-          href="mailto:"
-          class="px-6 py-2 mt-10 font-bold text-white rounded-full bg-app-green focus:outline-none"
-          >Nos mande um e-mail!</a
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+        <router-link
+          id="footer-create-account-button"
+          to="/login"
+          class="px-8 py-3 font-bold rounded-lg bg-app-green text-white hover:bg-app-brown focus:outline-none transition-all duration-150"
         >
+          Criar conta grátis
+        </router-link>
+        <a
+          href="mailto:contato@medkit.com.br"
+          class="px-8 py-3 font-bold rounded-lg bg-white text-app-green border border-app-border hover:border-app-green focus:outline-none transition-all duration-150"
+        >
+          Falar com a gente
+        </a>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 <script setup lang="ts">
-defineOptions({
-  name: "Contact",
-});
+  defineOptions({
+    name: "Contact",
+  });
 </script>
-<style></style>
