@@ -1,49 +1,21 @@
 <template>
-  <header class="header">
-    <div class="header-group">
-      <div class="flex items-center justify-between py-10">
-        <div class="w-28 lg:w-36">
-          <img class="w-full" src="../../assets/images/logo.svg" alt="logo" />
-        </div>
-
-        <div class="flex">
-          <button
-            id="header-create-account-button"
-            @click="$emit('create-account')"
-            class="px-6 py-2 font-bold rounded-full text-white focus:outline-none"
-          >
-            Crie uma conta
-          </button>
-          <button
-            id="header-login-button"
-            @click="$emit('login')"
-            class="px-6 py-2 font-bold bg-white rounded-full text-app-green focus:outline-none"
-          >
-            Entrar
-          </button>
-        </div>
+  <header class="w-full">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-6 lg:px-16">
+      <div class="flex w-full sm:w-auto items-center justify-center">
+        <router-link
+          to="/login"
+          class="px-6 py-2 font-bold rounded-lg bg-app-green text-white hover:bg-app-dark focus:outline-none transition-all duration-150 cursor-pointer"
+        >
+          Acessar
+        </router-link>
       </div>
 
-      <div class="flex flex-col mt-28">
-        <h1 class="text-4xl font-black text-white">
-          Tenha um feedback. <br />
-          E faça seus clientes mais <br class="hidden lg:inline-block" />
-          felizes
-        </h1>
-        <p class="text-lg font-medium text-white">
-          Receba ideias, reclamações e feedbacks com um
-          <br class="hidden lg:inline-block" />
-          simples widget na página.
-        </p>
-        <div>
-          <button
-            @click="$emit('create-account')"
-            id="cta-create-account-button"
-            class="mt-10 px-6 py-2 font-bold bg-white rounded-full text-app-green focus:outline-none"
-          >
-            Crie uma conta grátis
-          </button>
-        </div>
+      <div class="w-40 lg:w-44">
+        <img
+          class="w-full"
+          src="../../assets/images/logo.svg"
+          alt="MedKit"
+        />
       </div>
     </div>
   </header>
@@ -52,27 +24,4 @@
   defineOptions({
     name: "CustomHeader",
   });
-  (props, { emit }) => {
-    return emit;
-  };
 </script>
-<style lang="postcss" scoped>
-  @reference "../../assets/css/main.css";
-  .header {
-    @apply bg-app-dark w-full flex justify-center;
-    height: 700px;
-  }
-
-  .header-group {
-    @apply flex flex-col w-4/5 max-w-6xl;
-  }
-
-  @media (min-width: 640px) {
-    .header-group {
-      background-image: url("../../assets/images/blueballon.svg");
-      background-size: 628px;
-      background-position: 90% 100%;
-      background-repeat: no-repeat;
-    }
-  }
-</style>

@@ -46,9 +46,9 @@
   </defs>
 
   <!-- ── Background ── -->
-  <rect width="480" height="160" fill="url(#bgGrad)" rx="8"/>
-  <rect width="480" height="160" fill="url(#dotgrid)" rx="8" opacity="0.8"/>
-  <rect width="480" height="160" fill="url(#scanlines)" rx="8"/>
+  <rect width="480" height="160" fill="url(#bgGrad)" rx="4"/>
+  <rect width="480" height="160" fill="url(#dotgrid)" rx="4" opacity="0.8"/>
+  <rect width="480" height="160" fill="url(#scanlines)" rx="4"/>
 
   <!-- ── Decorative circuit lines (left) ── -->
   <g opacity="0.20" stroke="#4E6E5D" stroke-width="1" fill="none">
@@ -87,13 +87,13 @@
        ════════════════════════════════════ -->
 
   <!-- Shadow layer -->
-  <rect x="62" y="52" width="76" height="62" rx="5" fill="rgba(0,0,0,0.4)"/>
+  <rect x="62" y="52" width="76" height="62" rx="3" fill="rgba(0,0,0,0.4)"/>
 
   <!-- Main box body -->
-  <rect x="58" y="46" width="76" height="62" rx="5" fill="url(#boxGrad)" filter="url(#boxGlow)"/>
+  <rect x="58" y="46" width="76" height="62" rx="3" fill="url(#boxGrad)" filter="url(#boxGlow)"/>
 
   <!-- Box lid top highlight -->
-  <rect x="58" y="46" width="76" height="14" rx="5" fill="#6B3535"/>
+  <rect x="58" y="46" width="76" height="14" rx="2" fill="#6B3535"/>
   <rect x="58" y="54" width="76" height="6" fill="#6B3535"/>
 
   <!-- Box lid line -->
@@ -104,7 +104,7 @@
   <rect x="86" y="58" width="20" height="4" rx="1" fill="#F5DFBB" opacity="0.5"/>
 
   <!-- Handle notch on lid -->
-  <rect x="76" y="43" width="40" height="8" rx="4" fill="#3D1F1F"/>
+  <rect x="76" y="43" width="40" height="8" rx="2" fill="#3D1F1F"/>
   <rect x="80" y="44" width="32" height="6" rx="3" fill="#562C2C"/>
 
   <!-- Cross — horizontal bar -->
